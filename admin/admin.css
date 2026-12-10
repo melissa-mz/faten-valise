@@ -1,0 +1,657 @@
+body.admin{background:var(--bg)}
+
+/* ---------- barre du haut : fond blanc uni, logo image, comme le site ---------- */
+.adm-bar{background:var(--bg);color:var(--ink);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.adm-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:84px;flex-wrap:wrap;padding:.6rem 0}
+.adm-logo{display:block;line-height:0}
+.adm-logo img{display:block;height:64px;width:auto;max-width:100%}
+.adm-bar nav{display:flex;gap:.3rem;flex-wrap:wrap}
+.adm-bar nav a{padding:.55rem 1.1rem;border-radius:99px;font:500 .7rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.75;transition:.25s}
+.adm-bar nav a:hover{background:var(--bg-alt);opacity:1}
+.adm-bar nav a.on{background:var(--ink);color:#fff;opacity:1}
+@media(max-width:700px){
+  .adm-nav{justify-content:center;min-height:0;padding:.8rem 0}
+  .adm-logo img{height:52px}
+  .adm-bar nav{justify-content:center}
+  .adm-bar nav a{padding:.5rem .8rem;font-size:.62rem;letter-spacing:.12em}
+}
+
+.adm-main{padding:2.2rem 0 4rem}
+.adm-main h1{font-size:2.4rem;color:var(--wine-dark);margin-bottom:1.4rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.stat small{color:var(--muted)}.stat b{display:block;font:600 2.2rem var(--serif);color:var(--wine)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;margin-bottom:1.5rem;overflow-x:auto}
+.panel h2{font-size:1.6rem;margin-bottom:1rem}
+table.t{width:100%;border-collapse:collapse;font-size:.92rem}
+.t th{text-align:left;font-weight:500;color:var(--muted);padding:.7rem;border-bottom:1px solid var(--line);white-space:nowrap}
+.t td{padding:.8rem .7rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.t tr:last-child td{border:0}
+.thumb{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--wine-soft)}
+.st{padding:.2rem .7rem;border-radius:99px;font-size:.78rem;background:var(--wine-soft);color:var(--wine)}
+.st.confirmée{background:#e8f0fb;color:#1d4f91}.st.expédiée{background:#fff3da;color:#8a5a00}.st.livrée{background:var(--sage-soft);color:#3d5a30}.st.annulée{background:#fdecea;color:#8c1d18}
+.act{display:flex;gap:.5rem;align-items:center}.act a,.act button{font:inherit;font-size:.85rem;color:var(--wine);background:none;border:0;cursor:pointer;text-decoration:underline}.act .del{color:#b3261e}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}.top-row h1{margin:0}
+
+/* ---------- page de connexion ---------- */
+.login-wrap{min-height:100vh;display:grid;place-items:center;background:var(--bg);padding:1rem}
+.login-box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:2.6rem 2.5rem;width:min(440px,100%);box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.login-logo{display:block;height:110px;width:auto;max-width:100%;margin:0 auto 1.2rem}
+.login-box h1.login-title{font-size:1.9rem;color:var(--ink);text-align:center;margin:0 0 1.8rem}
+@media(max-width:480px){
+  .login-box{padding:2rem 1.5rem}
+  .login-logo{height:90px}
+  .login-box h1.login-title{font-size:1.6rem}
+}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}.form-grid .full{grid-column:1/-1}
+.hint{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+
+/* =========================================================
+   Formulaire article
+   ========================================================= */
+.hint{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+
+.sugg{position:relative}
+.sugg-list{display:none;position:absolute;left:0;right:0;top:100%;z-index:40;margin-top:-1px;list-style:none;
+  background:#fff;border:1px solid var(--ink);max-height:230px;overflow:auto;box-shadow:0 16px 32px rgba(0,0,0,.12)}
+.sugg.open .sugg-list{display:block}
+.sugg-list li{padding:.7rem 1rem;cursor:pointer;font-size:.95rem;border-bottom:1px solid var(--line)}
+.sugg-list li:last-child{border-bottom:0}
+.sugg-list li:hover{background:var(--ink);color:#fff}
+
+.msel{position:relative;width:100%;max-width:100%}
+.msel-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  height:50px;min-height:0;padding:0 1rem;
+  border:1px solid var(--line);background:#fff;font:inherit;font-size:.95rem;line-height:1;text-align:left;cursor:pointer;transition:.25s}
+.msel.open .msel-btn,.msel-btn:hover{border-color:var(--ink)}
+.msel-btn svg{width:14px;height:14px;flex-shrink:0;transition:transform .3s}
+.msel.open .msel-btn svg{transform:rotate(180deg)}
+.msel-tags{display:flex;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;gap:.3rem;scrollbar-width:none}
+.msel-tags::-webkit-scrollbar{display:none}
+.msel-tags.empty{color:var(--muted)}
+.msel-tag{flex-shrink:0;white-space:nowrap;background:var(--ink);color:#fff;padding:.15rem .55rem;font-size:.74rem}
+.msel-menu{display:none;position:absolute;left:0;right:0;top:100%;z-index:40;margin-top:-1px;background:#fff;
+  border:1px solid var(--ink);max-height:210px;overflow:auto;box-shadow:0 16px 32px rgba(0,0,0,.12)}
+.msel.open .msel-menu{display:block}
+.msel-opt{display:flex;align-items:center;gap:.7rem;padding:.55rem .9rem;cursor:pointer;border-bottom:1px solid var(--line);font-size:.9rem}
+.msel-opt:last-child{border-bottom:0}
+.msel-opt:hover{background:var(--bg-alt)}
+.msel-box{width:18px;height:18px;border:1px solid var(--line);display:grid;place-items:center;color:transparent;flex-shrink:0;transition:.2s}
+.msel-box svg{width:11px;height:11px}
+.msel-opt.on .msel-box{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:700px){
+  .msel-btn{height:48px}
+  .msel-menu{max-height:190px}
+}
+
+.swatch-row{display:flex;flex-wrap:wrap;gap:.5rem .35rem;margin-top:.9rem}
+.cball{display:flex;flex-direction:column;align-items:center;width:62px;background:none;border:0;cursor:pointer;padding:0;font:inherit}
+.cball .dot{width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:grid;place-items:center;transition:transform .25s,box-shadow .25s}
+.cball .dot svg{width:16px;height:16px;opacity:0;transform:scale(.4);transition:.25s}
+.cball:hover .dot{transform:scale(1.08)}
+.cball.on .dot{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink);transform:scale(1.06)}
+.cball.on .dot svg{opacity:1;transform:none}
+.cball .nm{margin-top:.4rem;font-size:.62rem;line-height:1.2;color:var(--muted);text-align:center}
+.cball.on .nm{color:var(--ink);font-weight:500}
+
+/* =========================================================
+   ADMIN RESPONSIVE : tableaux génériques (dashboard, produits…)
+   Sur mobile : chaque ligne devient une carte
+   ========================================================= */
+@media(max-width:900px){
+  .panel{overflow-x:visible;padding:.7rem}
+  table.t,.t tbody{display:block;width:100%}
+  .t tr.hrow{display:none}
+
+  .t tr{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1rem;align-items:start;
+    background:#fff;border:1px solid var(--line);padding:.75rem .9rem;margin-bottom:.6rem}
+  .t td{display:block;min-width:0;padding:0;border:0;text-align:left;font-size:.86rem;line-height:1.35;word-break:break-word}
+  .t td::before{content:attr(data-label);display:block;margin-bottom:.12rem;
+    font:500 .56rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .t td[data-label=""]::before{display:none}
+  .t td[data-label=""],.t td.act,
+  .t td[data-label="Nom"],.t td[data-label="Article"],.t td[data-label="Client"]{grid-column:1/-1}
+  .t td.act{display:flex;align-items:center;gap:1rem;margin-top:.1rem;padding-top:.6rem;border-top:1px solid var(--line)}
+  .t td.act::before{display:none}
+  .t .thumb{width:52px;height:52px}
+
+  .t tr.sumrow{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    border:0;border-top:1px solid var(--line);background:transparent;margin:0;padding:.7rem .2rem}
+  .t tr.sumrow td{display:block;width:auto;text-align:right}
+  .t tr.sumrow td::before{display:none}
+  .t tr.sumrow td:first-child{text-align:left}
+}
+@media(max-width:700px){
+  .adm-main{padding:1.4rem 0 3rem}
+  .adm-main h1{font-size:1.8rem;margin-bottom:1rem}
+  .top-row{gap:.7rem}
+  .top-row .btn{padding:.8rem 1.3rem}
+  .stats{grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.4rem}
+  .stat{padding:1rem}
+  .stat b{font-size:1.7rem}
+  .panel h2{font-size:1.35rem}
+  .form-card{padding:1.2rem}
+  .filters{margin:1rem 0 1.4rem}
+}
+@media(max-width:380px){
+  .stats{grid-template-columns:1fr}
+}
+
+/* ---------- Articles : « Voir la suite » ---------- */
+.t tr.is-hidden{display:none!important}
+.more-wrap{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin:.4rem 0 2rem}
+.more-wrap .count{font-size:.8rem;color:var(--muted)}
+
+/* =========================================================
+   COMMANDES (orders.php) : VRAI TABLEAU sans défilement
+   ─ PC : tableau classique
+   ─ Tablette 600-900px : tableau, photo cachée, 8 colonnes compactes
+   ─ Téléphone < 600px : tableau, photo + téléphone cachés, 7 colonnes compactes
+   ========================================================= */
+.o-thumb{width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.o-thumb.empty{background:var(--bg-alt);display:grid;place-items:center;color:var(--muted);font-size:.65rem}
+.t-orders .c-num{font-weight:600}
+.t-orders .c-total{font-weight:600;white-space:nowrap}
+.t-orders .c-phone a{color:var(--ink);text-decoration:none;white-space:nowrap}
+.t-orders .c-phone a:hover{text-decoration:underline}
+
+/* ─────── Tablette 600-900 : tableau 8 colonnes (sans photo) ─────── */
+@media(max-width:900px){
+  .t.t-orders{
+    display:table !important;
+    width:100% !important;
+    min-width:0 !important;
+    table-layout:fixed;
+    border-collapse:collapse;
+  }
+  .t.t-orders tr.hrow{display:table-row !important}
+  .t.t-orders tr{
+    display:table-row !important;
+    background:transparent !important;
+    border:0 !important;
+    padding:0 !important;
+    margin:0 !important;
+    grid-template-columns:none !important;
+    grid-template-areas:none !important;
+    gap:0 !important;
+  }
+  .t.t-orders th,
+  .t.t-orders td{
+    display:table-cell !important;
+    padding:.4rem .15rem !important;
+    font-size:.7rem !important;
+    line-height:1.25 !important;
+    border-bottom:1px solid var(--line) !important;
+    border-top:0 !important;
+    border-left:0 !important;
+    border-right:0 !important;
+    vertical-align:middle !important;
+    text-align:left !important;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .t.t-orders td::before{display:none !important}
+  .t.t-orders tr.hrow th{
+    font-size:.55rem !important;
+    letter-spacing:.02em !important;
+    text-transform:uppercase;
+    padding:.35rem .15rem !important;
+    color:var(--muted);
+  }
+
+  /* Photo (col 1) cachée */
+  .t.t-orders tr.hrow th:nth-child(1),
+  .t.t-orders td.c-photo{display:none !important}
+
+  /* Largeurs — 8 colonnes visibles (N° Date Client Tél Wilaya Total Statut Détails) */
+  .t.t-orders tr.hrow th:nth-child(2){width:11%}
+  .t.t-orders tr.hrow th:nth-child(3){width:15%}
+  .t.t-orders tr.hrow th:nth-child(4){width:20%}
+  .t.t-orders tr.hrow th:nth-child(5){width:15%}
+  .t.t-orders tr.hrow th:nth-child(6){width:12%}
+  .t.t-orders tr.hrow th:nth-child(7){width:11%}
+  .t.t-orders tr.hrow th:nth-child(8){width:8%}
+  .t.t-orders tr.hrow th:nth-child(9){width:8%}
+
+  .t.t-orders .st{font-size:.5rem !important;padding:.1rem .3rem !important}
+  .t.t-orders td.act a{font-size:.62rem !important;text-decoration:underline}
+
+  .t.t-orders tr.empty-row{display:table-row !important}
+  .t.t-orders tr.empty-row td{
+    display:table-cell !important;
+    text-align:center !important;
+    padding:1rem !important;
+    color:var(--muted);
+  }
+}
+
+/* ─────── Téléphone < 600 : tableau 7 colonnes (sans photo ni téléphone) ─────── */
+@media(max-width:600px){
+  /* Téléphone (col 5) caché aussi */
+  .t.t-orders tr.hrow th:nth-child(5),
+  .t.t-orders td.c-phone{display:none !important}
+
+  /* Rebalance des 7 colonnes visibles */
+  .t.t-orders tr.hrow th:nth-child(2){width:10%}   /* N° */
+  .t.t-orders tr.hrow th:nth-child(3){width:20%}   /* Date */
+  .t.t-orders tr.hrow th:nth-child(4){width:24%}   /* Client */
+  .t.t-orders tr.hrow th:nth-child(6){width:13%}   /* Wilaya */
+  .t.t-orders tr.hrow th:nth-child(7){width:12%}   /* Total */
+  .t.t-orders tr.hrow th:nth-child(8){width:11%}   /* Statut */
+  .t.t-orders tr.hrow th:nth-child(9){width:10%}   /* Détails */
+
+  .t.t-orders th,
+  .t.t-orders td{
+    padding:.35rem .12rem !important;
+    font-size:.66rem !important;
+  }
+  .t.t-orders tr.hrow th{
+    font-size:.5rem !important;
+    padding:.3rem .12rem !important;
+  }
+  .t.t-orders .st{
+    font-size:.45rem !important;
+    padding:.08rem .25rem !important;
+  }
+  .t.t-orders td.act a{font-size:.58rem !important}
+}
+/* =========================================================
+   TOOLBAR COMMANDES : Recherche + Statut + Reset
+   ========================================================= */
+.orders-count{
+  display: inline-block;
+  background: #F4F4F0;
+  color: var(--muted);
+  padding: .45rem .9rem;
+  border-radius: 99px;
+  font: 500 .8rem var(--sans);
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+
+.orders-toolbar{
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .8rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,.02);
+}
+
+.orders-search{
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 400 .9rem var(--sans);
+  color: var(--ink);
+  background: #FAFAF8;
+  outline: none;
+  transition: border-color .25s, background .25s;
+}
+.orders-search::placeholder{color: #999}
+.orders-search:focus{
+  border-color: var(--ink);
+  background: #fff;
+}
+
+.orders-select{
+  height: 46px;
+  padding: 0 2.2rem 0 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 500 .85rem var(--sans);
+  color: var(--ink);
+  background: #fff url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230B0B0B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 1rem center;
+  background-size: 12px;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: border-color .25s;
+}
+.orders-select:focus{border-color: var(--ink)}
+
+.orders-reset{
+  height: 46px;
+  padding: 0 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 .78rem var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .25s, color .25s, border-color .25s;
+  white-space: nowrap;
+}
+.orders-reset:hover{
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+/* ───── Mobile : empilement vertical ───── */
+@media(max-width:768px){
+  .orders-toolbar{
+    flex-direction: column;
+    align-items: stretch;
+    gap: .6rem;
+    padding: .7rem;
+  }
+  .orders-search,
+  .orders-select,
+  .orders-reset{
+    width: 100%;
+    height: 44px;
+  }
+  .orders-reset{
+    padding: 0;
+  }
+  .top-row{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .6rem;
+  }
+}
+/* =========================================================
+   FIX FILTRE MOBILE : masquer les lignes avec !important
+   (Car le tableau utilise display: table-row !important)
+   ========================================================= */
+.t.t-orders tr.is-filtered-out,
+.t.t-orders tr.hidden-row {
+  display: none !important;
+}
+/* =========================================================
+   FICHE COMMANDE (ORDER_VIEW) : Design Élégant & Bordeaux
+   ========================================================= */
+.order-view-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .order-view-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+}
+
+.order-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.8rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+.order-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Icône SVG en Bordeaux */
+.order-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--wine); 
+  flex-shrink: 0;
+}
+
+.order-card-header h2 {
+  font-family: var(--sans);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Lignes d'infos */
+.order-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.order-info-row:last-child {
+  border-bottom: 0;
+}
+
+.order-info-label {
+  color: var(--muted);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.order-info-val {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+  font-family: var(--sans);
+}
+
+.order-link {
+  color: var(--wine);
+  text-decoration: underline;
+}
+.order-link:hover {
+  color: var(--wine-dark);
+}
+
+.order-total {
+  font-size: 1.4rem;
+  color: var(--wine) !important;
+  font-weight: 800 !important;
+  font-family: var(--serif); /* Plus classe pour le prix */
+}
+
+/* Note client */
+.order-note {
+  background: #FAFAFA;
+  border-left: 4px solid var(--wine);
+  padding: 1rem 1.2rem;
+  border-radius: 0 8px 8px 0;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: #4A4A4A;
+  line-height: 1.6;
+}
+
+/* Bloc Statut */
+.order-status-box {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.order-status-box h3 {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+
+.order-status-form {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.order-status-select {
+  flex: 1;
+  min-width: 140px;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: #FAFAFA;
+  outline: none;
+  cursor: pointer;
+}
+.order-status-select:focus {
+  border-color: var(--wine);
+}
+
+/* TABLEAU DES ARTICLES */
+.order-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-family: var(--sans);
+}
+
+.order-items-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 0.8rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.order-items-table td {
+  padding: 1rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  vertical-align: middle;
+}
+
+.order-item-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+  transition: transform 0.2s;
+}
+.order-item-thumb:hover {
+  transform: scale(1.05);
+}
+.empty-thumb {
+  background: var(--bg-alt);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.order-item-name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.order-item-opt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.order-item-price, .order-item-sub {
+  font-weight: 600;
+}
+.order-item-qty {
+  font-weight: 700;
+  background: var(--bg-alt);
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE MOBILE (Order View)
+   --------------------------------------------------------- */
+@media (max-width: 600px) {
+  .order-card {
+    padding: 1.2rem;
+  }
+  .order-info-row {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .order-info-val {
+    text-align: left;
+    font-size: 1rem;
+  }
+  .order-status-form {
+    flex-direction: column;
+  }
+  .order-status-select, .order-status-form .btn {
+    width: 100%;
+  }
+  
+  /* Table articles devient une pile de cartes sur mobile */
+  .order-items-table thead {
+    display: none;
+  }
+  .order-items-table, .order-items-table tbody, .order-items-table tr, .order-items-table td {
+    display: block;
+    width: 100%;
+  }
+  .order-items-table tr {
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    background: #FDFDFD;
+  }
+  .order-items-table td {
+    padding: 0;
+    border: 0;
+    text-align: left !important;
+  }
+  .order-items-table td:nth-child(1) { /* Photo */
+    flex-shrink: 0;
+  }
+  .order-items-table td:nth-child(2) { /* Article */
+    flex: 1;
+    min-width: 120px;
+    font-size: 1.05rem;
+  }
+  .order-items-table td:nth-child(3) { /* Option */
+    width: 100%;
+    margin-top: -0.5rem;
+    font-size: 0.85rem;
+  }
+  .order-items-table td:nth-child(4), /* Prix */
+  .order-items-table td:nth-child(5), /* Qte */
+  .order-items-table td:nth-child(6) { /* Sous-total */
+    width: auto;
+    font-size: 0.85rem;
+    background: var(--bg-alt);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+  }
+  .order-items-table td:nth-child(6) { /* Sous-total */
+    background: #fff;
+    border-color: var(--wine);
+    color: var(--wine);
+    font-weight: 700;
+  }
+}

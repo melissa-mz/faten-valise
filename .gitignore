@@ -1,0 +1,5 @@
+config.php 
+mail_config.php 
+database.sql 
+uploads/* 
+!uploads/.gitkeep 
