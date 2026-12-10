@@ -21,8 +21,9 @@ try { $navCats = db()->query('SELECT * FROM categories ORDER BY id')->fetchAll()
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- ✅ MODE SOMBRE : anti-flash blanc -->
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body class="<?= $isHome ? 'home' : '' ?>">
 <header class="site-header solid" id="header">
@@ -49,12 +50,13 @@ try { $navCats = db()->query('SELECT * FROM categories ORDER BY id')->fetchAll()
       <a href="index.php#contact">Contact</a>
     </nav>
     <div class="nav-actions">
+      <!-- ✅ MODE SOMBRE : bouton lune / soleil -->
       <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="Changer de thème" title="Mode sombre / clair">
         <svg class="ico-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
       
-      <!-- ✅ LA NOUVELLE BULLE DE RECHERCHE EST ICI -->
+      <!-- ✅ NOUVELLE BULLE DE RECHERCHE -->
       <div class="search-wrapper">
         <button type="button" class="icon-btn" id="searchBtn" aria-label="Rechercher"><?= icon('search') ?></button>
         
@@ -75,7 +77,7 @@ try { $navCats = db()->query('SELECT * FROM categories ORDER BY id')->fetchAll()
 </header>
 
 <script>
-/* Menu Catégories */
+/* menu « Catégories » */
 document.querySelectorAll('.has-drop .drop-btn').forEach(function (b) {
   b.addEventListener('click', function (e) { e.stopPropagation(); b.parentElement.classList.toggle('open'); });
 });
@@ -83,7 +85,7 @@ document.addEventListener('click', function () {
   document.querySelectorAll('.has-drop.open').forEach(function (d) { d.classList.remove('open'); });
 });
 
-/* Mode Sombre */
+/* ✅ MODE SOMBRE */
 (function () {
   var btn = document.getElementById('themeBtn');
   if (!btn) return;
@@ -97,7 +99,7 @@ document.addEventListener('click', function () {
   btn.addEventListener('click', toggleTheme);
 })();
 
-/* ✅ LOGIQUE DE LA BULLE (OUVRIR / FERMER) */
+/* ✅ RECHERCHE : OUVERTURE / FERMETURE DE LA BULLE */
 (function() {
   var searchBtn = document.getElementById('searchBtn');
   var searchPopover = document.getElementById('searchPopover');
@@ -105,17 +107,17 @@ document.addEventListener('click', function () {
   var searchInput = document.getElementById('searchInput');
 
   if (searchBtn && searchPopover) {
-    // Ouvrir
+    // Ouvrir / Fermer avec la loupe
     searchBtn.addEventListener('click', function(e) {
       e.preventDefault();
       e.stopPropagation();
       searchPopover.classList.toggle('open');
       if (searchPopover.classList.contains('open')) {
-        setTimeout(function() { searchInput.focus(); }, 150);
+        setTimeout(function() { if(searchInput) searchInput.focus(); }, 150);
       }
     });
 
-    // Fermer avec le X
+    // Fermer avec le bouton X
     if (searchCloseBtn) {
       searchCloseBtn.addEventListener('click', function(e) {
         e.preventDefault();
@@ -124,9 +126,11 @@ document.addEventListener('click', function () {
       });
     }
 
-    // Fermer en cliquant ailleurs
+    // Fermer en cliquant n'importe où ailleurs
     document.addEventListener('click', function(e) {
-      if (searchPopover.classList.contains('open') && !searchPopover.contains(e.target) && !searchBtn.contains(e.target)) {
+      if (searchPopover.classList.contains('open') && 
+          !searchPopover.contains(e.target) && 
+          !searchBtn.contains(e.target)) {
         searchPopover.classList.remove('open');
       }
     });

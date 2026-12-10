@@ -19,46 +19,7 @@
     ov.addEventListener('click',function(){menu(false)});
   }
 
-  // ✅ 3. RECHERCHE : BULLE (POPOVER)
-  var searchBtn = $('#searchBtn');
-  var searchPopover = $('#searchPopover');
-  var searchCloseBtn = $('#searchCloseBtn');
-  var searchInput = $('#searchInput');
-
-  if (searchBtn && searchPopover) {
-    // Ouvrir / Fermer avec la loupe
-    searchBtn.addEventListener('click', function(e) {
-      e.preventDefault();
-      e.stopPropagation(); // Empêche la fermeture immédiate
-      searchPopover.classList.toggle('open');
-      
-      if (searchPopover.classList.contains('open')) {
-        setTimeout(function() { 
-          if(searchInput) searchInput.focus(); 
-        }, 150);
-      }
-    });
-
-    // Fermer avec le bouton X
-    if (searchCloseBtn) {
-      searchCloseBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        searchPopover.classList.remove('open');
-      });
-    }
-
-    // Fermer si on clique n'importe où ailleurs sur la page
-    document.addEventListener('click', function(e) {
-      if (searchPopover.classList.contains('open') && 
-          !searchPopover.contains(e.target) && 
-          !searchBtn.contains(e.target)) {
-        searchPopover.classList.remove('open');
-      }
-    });
-  }
-
-  // 4. Hero title letter reveal (Animation des lettres)
+  // 3. Hero title letter reveal (Animation des lettres)
   var ht=$('#heroTitle');
   if(ht){
     var t=ht.textContent;
@@ -71,7 +32,7 @@
     });
   }
 
-  // 5. Reveal on scroll (Apparition au défilement)
+  // 4. Reveal on scroll (Apparition au défilement)
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
@@ -81,7 +42,7 @@
     $$('.reveal').forEach(function(el){el.classList.add('in')})
   }
 
-  // 6. Toast (Notification)
+  // 5. Toast (Notification)
   var toast=$('#toast'),tt;
   if (toast) {
     window.showToast=function(m){
@@ -92,7 +53,7 @@
     };
   }
 
-  // 7. Product options (Couleurs / Tailles)
+  // 6. Product options (Couleurs / Tailles)
   $$('.swatches,.sizes').forEach(function(g){
     $$('.sw',g).forEach(function(b){
       b.addEventListener('click',function(){
@@ -104,7 +65,7 @@
     })
   });
 
-  // 8. Quantité (+ / -)
+  // 7. Quantité (+ / -)
   var q=$('#qtyInput');
   if (q) {
     $$('[data-qty]').forEach(function(b){
@@ -115,7 +76,7 @@
     });
   }
 
-  // 9. Ajout au panier (AJAX)
+  // 8. Ajout au panier (AJAX)
   var af=$('#addForm');
   if(af){
     af.addEventListener('submit',function(e){
