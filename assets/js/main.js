@@ -1,7 +1,7 @@
 (function(){
   var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 
-  // Header au scroll
+  // 1. Header au scroll
   var header=$('#header') || $('.site-header');
   if (header) {
     var onScroll=function(){header.classList.toggle('scrolled',window.scrollY>40)};
@@ -9,7 +9,7 @@
     onScroll();
   }
 
-  // Mobile menu
+  // 2. Mobile menu (Hamburger)
   var nav=$('#mainNav'), ov=$('#navOverlay');
   if (nav && ov) {
     function menu(o){nav.classList.toggle('open',o);ov.classList.toggle('show',o)}
@@ -19,17 +19,46 @@
     ov.addEventListener('click',function(){menu(false)});
   }
 
-  // Search toggle
-  var sf=$('#searchForm'), si=$('#searchInput'), sb=$('#searchBtn');
-  if (sf && si && sb) {
-    sb.addEventListener('click',function(){
-      if(sf.classList.contains('open')&&si.value.trim()){sf.submit();return}
-      sf.classList.toggle('open');
-      if(sf.classList.contains('open'))si.focus();
+  // ✅ 3. RECHERCHE : BULLE (POPOVER)
+  var searchBtn = $('#searchBtn');
+  var searchPopover = $('#searchPopover');
+  var searchCloseBtn = $('#searchCloseBtn');
+  var searchInput = $('#searchInput');
+
+  if (searchBtn && searchPopover) {
+    // Ouvrir / Fermer avec la loupe
+    searchBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation(); // Empêche la fermeture immédiate
+      searchPopover.classList.toggle('open');
+      
+      if (searchPopover.classList.contains('open')) {
+        setTimeout(function() { 
+          if(searchInput) searchInput.focus(); 
+        }, 150);
+      }
+    });
+
+    // Fermer avec le bouton X
+    if (searchCloseBtn) {
+      searchCloseBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        searchPopover.classList.remove('open');
+      });
+    }
+
+    // Fermer si on clique n'importe où ailleurs sur la page
+    document.addEventListener('click', function(e) {
+      if (searchPopover.classList.contains('open') && 
+          !searchPopover.contains(e.target) && 
+          !searchBtn.contains(e.target)) {
+        searchPopover.classList.remove('open');
+      }
     });
   }
 
-  // Hero title letter reveal
+  // 4. Hero title letter reveal (Animation des lettres)
   var ht=$('#heroTitle');
   if(ht){
     var t=ht.textContent;
@@ -42,7 +71,7 @@
     });
   }
 
-  // Reveal on scroll
+  // 5. Reveal on scroll (Apparition au défilement)
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
@@ -52,7 +81,7 @@
     $$('.reveal').forEach(function(el){el.classList.add('in')})
   }
 
-  // Toast
+  // 6. Toast (Notification)
   var toast=$('#toast'),tt;
   if (toast) {
     window.showToast=function(m){
@@ -63,7 +92,7 @@
     };
   }
 
-  // Product options (couleurs / tailles)
+  // 7. Product options (Couleurs / Tailles)
   $$('.swatches,.sizes').forEach(function(g){
     $$('.sw',g).forEach(function(b){
       b.addEventListener('click',function(){
@@ -75,6 +104,7 @@
     })
   });
 
+  // 8. Quantité (+ / -)
   var q=$('#qtyInput');
   if (q) {
     $$('[data-qty]').forEach(function(b){
@@ -85,7 +115,7 @@
     });
   }
 
-  // Add to cart (ajax)
+  // 9. Ajout au panier (AJAX)
   var af=$('#addForm');
   if(af){
     af.addEventListener('submit',function(e){
