@@ -1,11 +1,15 @@
 <?php include 'includes/head.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete') {
     $st = db()->prepare('SELECT image FROM products WHERE id = ?'); $st->execute([(int)$_POST['id']]);
-    $img = $st->fetchColumn();
+    $imgs = (string)$st->fetchColumn();
     db()->prepare('DELETE FROM products WHERE id = ?')->execute([(int)$_POST['id']]);
-    // on supprime le fichier seulement s'il a été envoyé depuis l'admin (nom p_...)
-    if ($img && strpos($img, 'p_') === 0) {
-        foreach ([__DIR__ . '/../assets/img/products/', __DIR__ . '/../uploads/'] as $d) if (is_file($d . $img)) @unlink($d . $img);
+    // l'article peut avoir PLUSIEURS photos (séparées par des virgules) : on les efface toutes du disque,
+    // mais seulement celles envoyées depuis l'admin (nom p_...)
+    foreach (array_filter(array_map('trim', explode(',', $imgs))) as $fn) {
+        $fn = basename($fn);
+        if (strpos($fn, 'p_') === 0) {
+            foreach ([__DIR__ . '/../assets/img/products/', __DIR__ . '/../uploads/'] as $d) if (is_file($d . $fn)) @unlink($d . $fn);
+        }
     }
     header('Location: products.php'); exit;
 }

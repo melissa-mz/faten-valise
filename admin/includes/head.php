@@ -1,4 +1,5 @@
 <?php
+ob_start();   /* ← LA CORRECTION : garde la page « en attente » pour que les redirections (header Location) marchent après un enregistrement */
 require_once __DIR__ . '/../../config.php';
 require_admin();
 $cur = basename($_SERVER['SCRIPT_NAME']);

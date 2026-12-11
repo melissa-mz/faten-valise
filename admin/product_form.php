@@ -11,21 +11,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $f['category_id'] = (int)($_POST['category_id'] ?? 0) ?: null;
     $f['price'] = (float)($_POST['price'] ?? 0); $f['old_price'] = (float)($_POST['old_price'] ?? 0);
     $f['stock'] = max(0, (int)($_POST['stock'] ?? 0)); $f['featured'] = isset($_POST['featured']) ? 1 : 0;
-    
+
     // 1. Récupérer les images actuelles
-    $current_images = $p['image'] ? explode(',', $p['image']) : [];
-    
-    // 2. Supprimer celles qui ont été retirées via la croix (X)
-    if (isset($_POST['deleted_images']) && $_POST['deleted_images'] !== '') {
-        $to_delete = explode(',', $_POST['deleted_images']);
-        $current_images = array_diff($current_images, $to_delete);
+    $current_images = array_values(array_filter(array_map('trim', explode(',', (string)$p['image']))));
+
+    // 2. Retirer celles supprimées avec la croix (X) — on ne retire que des photos qui existent vraiment sur cet article
+    $removed = [];
+    if (!empty($_POST['deleted_images'])) {
+        $asked   = array_map('trim', explode(',', $_POST['deleted_images']));
+        $removed = array_values(array_intersect($current_images, $asked));
+        $current_images = array_values(array_diff($current_images, $removed));
     }
-    
+
     // 3. Ajouter les nouvelles images uploadées
     if (!empty($_FILES['images']['name'][0])) {
         $dir = __DIR__ . '/../assets/img/products/';
         if (!is_dir($dir)) mkdir($dir, 0775, true);
-        
+
         foreach ($_FILES['images']['name'] as $key => $name) {
             if ($_FILES['images']['error'][$key] === 0) {
                 $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
@@ -38,16 +40,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     }
-    
+
     // 4. Reconstruire la chaîne d'images
     $f['image'] = implode(',', array_filter($current_images));
 
     if (($f['name'] === '' || $f['price'] <= 0)) $err = 'Le nom et un prix valide sont obligatoires.';
-    
+
     if (!$err) {
         $vals = [$f['category_id'], $f['name'], $f['description'], $f['price'], $f['old_price'], $f['image'], $f['stock'], $f['colors'], $f['sizes'], $f['material'], $f['dimensions'], $f['weight'], $f['wheels'], $f['lock_type'], $f['featured']];
         if ($id) { $vals[] = $id; db()->prepare('UPDATE products SET category_id=?,name=?,description=?,price=?,old_price=?,image=?,stock=?,colors=?,sizes=?,material=?,dimensions=?,weight=?,wheels=?,lock_type=?,featured=? WHERE id=?')->execute($vals); }
         else db()->prepare('INSERT INTO products (category_id,name,description,price,old_price,image,stock,colors,sizes,material,dimensions,weight,wheels,lock_type,featured) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')->execute($vals);
+
+        // 5. Les photos retirées avec la croix sont aussi effacées du disque (ça libère de l'espace).
+        //    Seulement celles envoyées depuis l'admin (nom p_...)
+        foreach ($removed as $fn) {
+            $fn = basename($fn);
+            if (strpos($fn, 'p_') === 0) {
+                foreach ([__DIR__ . '/../assets/img/products/', __DIR__ . '/../uploads/'] as $d) if (is_file($d . $fn)) @unlink($d . $fn);
+            }
+        }
+
         header('Location: products.php'); exit;
     }
     $p = array_merge($p, $f);
@@ -84,12 +96,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="field"><label>Poids</label><input name="weight" value="<?= e($p['weight']) ?>" placeholder="2,6 kg"></div>
     <div class="field"><label>Roulettes</label><input name="wheels" data-list="wheels" value="<?= e($p['wheels']) ?>" autocomplete="off"></div>
     <div class="field"><label>Fermeture</label><input name="lock_type" data-list="lock_type" value="<?= e($p['lock_type']) ?>" autocomplete="off"></div>
-    
+
     <!-- NOUVEAU : GESTION DES IMAGES MULTIPLES -->
     <div class="field full">
       <label>Images (Sélectionne plusieurs photos possibles)</label>
       <input type="file" name="images[]" id="imagesInput" accept=".jpg,.jpeg,.png,.webp" multiple style="margin-bottom: 1rem;">
-      
+
       <!-- Zone d'aperçu des images (existantes + nouvelles) -->
       <div id="imagePreview" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
         <?php if ($p['image']): foreach (explode(',', $p['image']) as $img): if(trim($img)): ?>
@@ -121,12 +133,12 @@ function removeExistingImage(btn) {
   var box = btn.closest('.img-preview-box');
   var filename = box.getAttribute('data-name');
   var deletedInput = document.getElementById('deletedImages');
-  
+
   // Ajouter le nom à la liste des images supprimées
   var currentDeleted = deletedInput.value ? deletedInput.value.split(',') : [];
   currentDeleted.push(filename);
   deletedInput.value = currentDeleted.join(',');
-  
+
   // Cacher l'aperçu
   box.style.display = 'none';
 }
